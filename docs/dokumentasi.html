@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dokumentasi Aplikasi Kost Cahaya Putra</title>
+<style>
+  @page { size: A4; margin: 20mm 22mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.5pt;
+    line-height: 1.28;
+    color: #000;
+    background: #fff;
+  }
+  .title {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 2mm 0 1mm;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 11pt;
+    margin: 0 0 1mm;
+  }
+  .meta {
+    text-align: center;
+    font-size: 10.5pt;
+    margin: 0 0 7mm;
+  }
+  h2 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 6mm 0 2.5mm;
+  }
+  h3 {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 4mm 0 1.5mm;
+  }
+  p { margin: 0 0 3mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm; padding-left: 8mm; }
+  li { margin-bottom: 1.2mm; }
+  code, pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+  }
+  pre {
+    margin: 2mm 0 3mm;
+    padding: 2mm 3mm;
+    border: 1px solid #000;
+    white-space: pre-wrap;
+    line-height: 1.25;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 9.5pt;
+    margin: 2mm 0 3mm;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 1.4mm 2mm;
+    vertical-align: top;
+    text-align: left;
+  }
+  th { font-weight: bold; }
+  .tree {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.3;
+    white-space: pre;
+    margin: 2mm 0 3mm;
+  }
+  img {
+    display: block;
+    width: 100mm;
+    margin: 2mm auto 1mm;
+    border: 1px solid #000;
+  }
+  .caption {
+    text-align: center;
+    font-size: 9.5pt;
+    margin-bottom: 2mm;
+  }
+  .page-break { page-break-before: always; }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="title">DOKUMENTASI APLIKASI WEB KOST CAHAYA PUTRA</div>
+<div class="subtitle">Tugas Proyek Fase 4 — Mata Kuliah Basis Data</div>
+<div class="meta">Kelompok V / Paralel IV — IPB University, 2026</div>
+
+<h2>1. Proses Bisnis Utama</h2>
+<p>
+  Proses bisnis utama yang diimplementasikan adalah <b>pembayaran sewa bulanan penghuni kost</b>.
+  Pengurus mencatat transaksi pembayaran untuk satu penghuni dan satu periode bulan, memeriksa
+  bukti pembayaran, kemudian menandai status transaksi menjadi Lunas. Pembayaran yang belum
+  lunas ditampilkan pada halaman Laporan &amp; Tunggakan sebagai daftar tagihan yang perlu ditindaklanjuti.
+</p>
+<p>Alur proses yang dijalankan aplikasi:</p>
+<ol>
+  <li>Pengurus membuka menu Pembayaran lalu memilih <i>Catat pembayaran</i>.</li>
+  <li>Pengurus memilih penghuni, periode tagihan, nominal, tanggal, metode bayar, dan status.</li>
+  <li>Sistem menyimpan data ke tabel <code>pembayaran</code> dan menampilkan transaksi pada daftar.</li>
+  <li>Pengurus dapat mencari, memfilter, mengubah, menandai lunas, atau menghapus transaksi.</li>
+  <li>Halaman Laporan &amp; Tunggakan menampilkan rekap pendapatan dan sisa tagihan per periode.</li>
+</ol>
+
+<h2>2. Fitur CRUD yang Diimplementasikan</h2>
+<table>
+  <tr>
+    <th style="width:17%">Modul</th><th>Create</th><th>Read</th><th>Update</th><th>Delete</th>
+  </tr>
+  <tr>
+    <td><b>Pembayaran</b></td>
+    <td>Mencatat transaksi baru.</td>
+    <td>Melihat daftar dan filter transaksi.</td>
+    <td>Mengubah data transaksi dan menandai lunas.</td>
+    <td>Menghapus transaksi.</td>
+  </tr>
+  <tr>
+    <td><b>Penghuni</b></td>
+    <td>Menambah penghuni dan kamar.</td>
+    <td>Melihat profil dan riwayat bayar.</td>
+    <td>Mengubah data atau memindahkan kamar.</td>
+    <td>Menghapus penghuni.</td>
+  </tr>
+  <tr>
+    <td><b>Kamar</b></td>
+    <td>Menambah kamar dan harga sewa.</td>
+    <td>Melihat kamar, penghuni, fasilitas.</td>
+    <td>Mengubah harga, status, fasilitas.</td>
+    <td>Menghapus kamar.</td>
+  </tr>
+  <tr>
+    <td><b>Fasilitas</b></td>
+    <td>Menambah fasilitas.</td>
+    <td>Melihat daftar fasilitas.</td>
+    <td>Mengubah nama dan deskripsi.</td>
+    <td>Menghapus fasilitas.</td>
+  </tr>
+  <tr>
+    <td><b>Laporan</b></td>
+    <td>—</td>
+    <td>Rekap pendapatan, metode bayar, okupansi, tunggakan.</td>
+    <td>—</td>
+    <td>—</td>
+  </tr>
+</table>
+<p>
+  Penghapusan penghuni, kamar, dan fasilitas akan ditolak apabila data tersebut masih memiliki
+  riwayat pembayaran atau masih terhubung ke data lain. Aturan ini dijaga oleh foreign key dan
+  constraint <code>UNIQUE</code> pada basis data.
+</p>
+
+<h2>3. Cara Menjalankan Aplikasi</h2>
+
+<h3>3.1 Menyiapkan database</h3>
+<ol>
+  <li>Jalankan Apache dan MySQL melalui XAMPP Control Panel.</li>
+  <li>Buka <code>http://localhost/phpmyadmin</code>, lalu buat database dengan nama <code>kost_cahaya_putra</code>.</li>
+  <li>Pilih database tersebut, klik <b>Import</b>, lalu pilih berkas <code>database/kost_cahaya_putra.sql</code>.</li>
+  <li>Setelah import selesai, akan terbentuk 9 tabel dan 2 view (<code>v_pembayaran_detail</code>, <code>v_tunggakan</code>).</li>
+</ol>
+
+<h3>3.2 Mengatur koneksi</h3>
+<p>Buka berkas <code>website/config/db.php</code> dan sesuaikan baris berikut dengan konfigurasi MySQL lokal:</p>
+<pre>const DB_HOST = '127.0.0.1';
+const DB_PORT = 3306;
+const DB_NAME = 'kost_cahaya_putra';
+const DB_USER = 'root';
+const DB_PASS = '';</pre>
+
+<h3>3.3 Menjalankan web server</h3>
+<p>Salin folder <code>website</code> ke <code>C:\xampp\htdocs</code>, lalu buka alamat:</p>
+<pre>http://localhost/website/login.php</pre>
+<p>Atau jalankan langsung dengan PHP built-in server dari folder proyek:</p>
+<pre>C:\xampp\php\php.exe -S 127.0.0.1:8000 -t website
+http://127.0.0.1:8000/login.php</pre>
+
+<h3>3.4 Akun login</h3>
+<table style="width:70%">
+  <tr><th>Username</th><th>Password</th></tr>
+  <tr><td>admin</td><td>admin123</td></tr>
+</table>
+<p>Kredensial tersebut disimpan sebagai hash password pada berkas <code>website/config/auth.php</code>.</p>
+
+<h2>4. Struktur Folder</h2>
+<div class="tree">website/
+├── index.php                 dashboard
+├── login.php, logout.php     login/logout pengurus
+├── config/                   db.php, auth.php, bootstrap.php
+├── includes/                 header, footer, fungsi, ikon
+├── assets/                   css, js, font, favicon
+├── pembayaran/               index, create, edit, delete, lunas
+├── penghuni/                 index, create, edit, delete
+├── kamar/                    index, create, edit, delete
+├── fasilitas/                index, create, edit, delete
+└── laporan/                  rekap pendapatan dan tunggakan
+database/
+└── kost_cahaya_putra.sql     struktur, data, dan view</div>
+
+<img src="../screenshots/02-dashboard.png" alt="Tampilan dashboard aplikasi">
+<div class="caption">Gambar 1. Tampilan utama dashboard aplikasi Kost Cahaya Putra.</div>
+
+</body>
+</html>
